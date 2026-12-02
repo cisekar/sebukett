@@ -8,25 +8,25 @@
 const CONFIG = {
   name: 'Sebuket',
   tagline: 'Satu Buket, Satu Cerita',
-  wa: '[NOMOR_WA]',          // isi format 628123456789
+  wa: '6285732047096',          // isi format 628123456789
   ig: '@sebuket.florist',
   igUrl: 'https://www.instagram.com/sebuket.florist?srtk=MWlqc3NiZHdrNTl4eA==',   // tautan Instagram lengkap
-  address: '[ALAMAT]',
+  address: 'Desa Kertosari Kec. Geger Kab. Madiun',
   maps: 'https://maps.app.goo.gl/iNXADcZZ51TuUvRU9?g_st=ac',
-  hours: '[JAM OPERASIONAL]'
+  hours: '08:00 - 17:00 WIB'
 };
 // Merapikan nomor WA otomatis: "0812-3456-7890" atau "+62 812 3456 7890" => "6281234567890"
 (function () {
   let d = CONFIG.wa.replace(/\D/g, '');
   if (d.length >= 8) { if (d.startsWith('0')) d = '62' + d.slice(1); CONFIG.wa = d; }
 })();
-const MARQUEE_TEXT = 'Sebuket ~ satu buket satu cerita';   // kalimat teks berjalan (ubah di sini & di index.html)
+const MARQUEE_TEXT = 'Sebuket ~ Satu Buket Satu Cerita';   // kalimat teks berjalan (ubah di sini & di index.html)
 /* REVIEW PELANGGAN: ganti foto, nama, dan teks review di sini (tambah/hapus baris sesuai kebutuhan) */
 const REVIEWS = [
-  { foto: 'foto/review-1.jpeg', nama: '[NAMA PELANGGAN]', teks: '[Tulis review pelanggan di sini]' },
-  { foto: 'foto/review-2.jpeg', nama: '[NAMA PELANGGAN]', teks: '[Tulis review pelanggan di sini]' },
-  { foto: 'foto/review-3.jpeg', nama: '[NAMA PELANGGAN]', teks: '[Tulis review pelanggan di sini]' },
-  { foto: 'foto/review-4.jpeg', nama: '[NAMA PELANGGAN]', teks: '[Tulis review pelanggan di sini]' }
+  { foto: 'foto/review-1.jpeg', nama: 'Louise', teks: 'Buket uangnya cnatik banget, sangat recommend banget' },
+  { foto: 'foto/review-2.jpeg', nama: 'Cantika', teks: 'Pesan buket rose blush buat sahabat, dan hasilnya cantik banget!! Bunganya masih mekar segar pas sampai. Wrapping-nya rapi dan kelihatan mewah. Bakal langganan di sini sihh' },
+  { foto: 'foto/review-3.jpeg', nama: 'Ayu', teks: 'Buket snack-nya lucu dan tertata rapi. Isinya banyak dan anak saya langsung tersenyum lebar saat menerimanya. Cocok sekali untuk hadiah ulang tahun. Recommended!!' },
+  { foto: 'foto/review-4.jpeg', nama: 'Meira', teks: 'Suka banget sama buket artificial-nya. Dari jauh kelihatan kaya bunga asli karena detail kelopaknya halus dan warnanya soft. Cocok banget buat pajangan karena nggak perlu repot dirawat' }
 ];
 const CATEGORIES = [
   { id: 'fresh', name: 'Fresh Flowers', desc: 'Bunga segar yang dirangkai hari itu juga.', c: ['#FFB5BD', '#B32F4E'] },
@@ -123,11 +123,10 @@ const PRODUCTS = [
   P('s3', 'snack', 'Munch Meadow', ['Kuning'], 'Camilan asin', 15, '2026-09-01', '1 hari', [['M', 95000, 0], ['L', 150000, 0]], '#F4F7CD', '#8D9A2E', 'Camilan gurih untuk si pecinta snack.')
 ];
 const FAQ = [
-  ['Bagaimana cara memesan buket?', 'Pilih buket, tentukan ukuran, jumlah, dan kartu ucapan, lalu masukkan ke keranjang atau pilih Beli Langsung. Lanjutkan ke checkout, pilih pembayaran, dan pesananmu langsung tercatat di Cek Pesanan (simulasi).'],
-  ['Bagaimana metode pembayaran?', 'Tersedia transfer bank (BCA, BNI, Mandiri), QRIS, dan tunai saat pengambilan. Seluruh pembayaran di website ini hanya simulasi.'],
-  ['Bagaimana sistem pengiriman atau pengambilan pesanan?', 'Pilih Ambil Sendiri (Rp0) atau Pengiriman (Rp15.000) saat checkout, lalu tentukan jam pengambilan atau pengantaran.'],
-  ['Berapa lama estimasi pengerjaan buket?', 'Setiap produk punya estimasi pengerjaan di halaman detailnya. Ini hanya informasi, bukan sistem pre-order.'],
-  ['Bagaimana kebijakan voucher?', 'Jika kamu mengirim pesan pertama pada jam operasional dan tidak dibalas lebih dari 2 jam, kamu berhak voucher 2,5%. Pesan di luar jam operasional tidak dihitung. Ini kebijakan pelayanan (bukan voucher otomatis); masa berlaku dan ketentuan pemakaian diatur pemilik toko.']
+  ['Apakah menerima pesanan buket custom?', 'Iya, Sebuket menerima pesanan buket custom sesuai keinginan pelanggan. Untuk mendiskusikan desain, jenis bunga, warna, isi buket, atau detail lainnya, kamu bisa menghubungi kami melalui WhatsApp yang tersedia di website. Tim Sebuket akan membantu mendiskusikan pesananmu agar sesuai dengan yang kamu inginkan.'],
+  ['Apa saja metode pembayaran yang tersedia?', 'Kami menyediakan metode pembayaran melalui transfer bank (BCA, BNI, Mandiri), QRIS, serta tunai saat pengambilan pesanan.'],
+  ['Berapa biaya pengiriman dan apakah bisa mengambil pesanan sendiri?', 'Kamu bisa memilih pengiriman dengan biaya Rp15.000 atau mengambil pesanan sendiri tanpa biaya pengiriman. Jika memilih pengiriman, alamat wajib diisi saat checkout.'],
+  ['Bagaimana cara melihat status dari riwayat pesanan?', 'Klik ikon Cek Pesanan berbentuk paket dengan kaca pembesar pada bagian navigasi. Kamu dapat melihat riwayat pesanan, status pesanan, detail pembayaran, dan bukti pemesanan.'],
 ];
 const STEPS = ['Pilih buket yang kamu suka.', 'Tentukan ukuran dan card yang diinginkan.', 'Masukkan ke keranjang atau Beli Langsung.', 'Checkout, pilih pembayaran, lalu pantau di Cek Pesanan.'];
 
