@@ -218,7 +218,7 @@ function pageHome() {
   const link = (ok, href, txt) => ok ? `<a href="${href}" target="_blank" rel="noopener">${txt}</a>` : `<a class="off" aria-disabled="true">${txt}</a>`;
   return `<div class="wrap page">
   <section class="hero"><video class="hero-video" src="video/hero.mp4" poster="video/hero-poster.jpeg" autoplay muted loop playsinline preload="auto"></video><div class="hero-in"><span class="script">${CONFIG.tagline}</span><h1>Buket cantik untuk setiap cerita</h1>
-  <p>Rangkaian bunga, uang, dan snack dengan sentuhan taman bunga yang hangat dan romantis.</p></div></section>
+  <p> Kami percaya setiap buket memiliki cerita tersendiri. Sebuket merangkai bunga segar, artificial, uang, snack, hingga custom untuk menemani wisuda, ulang tahun, dan momen spesialmu. Pilih warna, ukuran, dan budget-mu sendiri dengan mudah langsung melalui website kami.</p></div></section>
   <section><h2>Pilih Kategori</h2><div class="tiles">${CATEGORIES.map(c => `<a class="tile reveal" href="#/katalog/${c.id}"><span class="tile-ic"><img ${catImg(c)} alt=""></span><span>${c.name}</span></a>`).join('')}</div></section>
   <section><div class="sec-head"><h2>Pilihan Buket</h2><a href="#/katalog">Lihat Semua</a></div><div class="grid">${grid}</div></section>
   <section><div class="sec-head"><h2>Momen yang Berarti</h2>${igReady() ? `<a href="${igUrl()}" target="_blank" rel="noopener">Lihat Lebih Banyak</a>` : ''}</div>
